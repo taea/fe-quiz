@@ -138,6 +138,7 @@ export function QuestionView({ question: q, selected, onSelect, reaction }: Prop
 
       <footer className="mt-6 text-[11px] text-muted">
         出典：{sourceLabel(q.source)} 問{q.number}
+        {(q.table || q.figure) && "（表・図を再構成するため一部改変）"}
       </footer>
     </article>
   );
