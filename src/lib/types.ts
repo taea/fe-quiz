@@ -12,6 +12,8 @@ export type Question = {
   number: number;
   category: Category;
   topic: string;
+  /** キタミ式の対応する節（例: "11-2"）。対応なしなら省略 */
+  kitami?: string;
   question: string;
   /** 問題文に付く表 */
   table?: QuestionTable;

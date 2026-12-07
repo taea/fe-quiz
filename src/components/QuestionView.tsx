@@ -3,6 +3,7 @@
 import type { Question } from "@/lib/types";
 import { CHOICE_LABELS } from "@/lib/types";
 import { sourceLabel } from "@/lib/questions";
+import { sectionTitle } from "@/lib/kitami";
 import { CategoryBadge } from "./CategoryBadge";
 
 type Props = {
@@ -21,6 +22,11 @@ export function QuestionView({ question: q, selected, onSelect, reaction }: Prop
       <header className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <CategoryBadge category={q.category} />
         <span className="font-bold">{q.topic}</span>
+        {q.kitami && (
+          <span className="ml-auto rounded-full border border-line px-2 py-0.5">
+            📖 キタミ式 {q.kitami} {sectionTitle(q.kitami)}
+          </span>
+        )}
       </header>
 
       <p className="mt-4 whitespace-pre-line text-[17px] leading-relaxed">{q.question}</p>

@@ -16,6 +16,7 @@ npm run dev   # http://localhost:3000
 - 科目A 4択のランダム出題（キーボード 1〜4 で回答、Enter で次へ）
 - 正誤判定 + 解説 + カニの一言
 - 分野フィルタ（テクノロジ / マネジメント / ストラテジ）
+- キタミ式（キタミ式イラストIT塾 基本情報技術者）の章で絞り込み。章ごとの問題数と正答率も出る
 - 出題範囲フィルタ（ぜんぶ / まだ解いてない / 前回まちがえた）
 - 正答率の記録（localStorage `fe-quiz:stats:v1`）。全体・分野別に表示
 - ダークモード（昼 / おまかせ / 夜。localStorage `fe-quiz:theme`）
@@ -31,6 +32,7 @@ npm run dev   # http://localhost:3000
 
 `src/data/questions.json` の `questions` に 1 件足すだけ。`answer` は 0=ア … 3=エ。
 表は `table`、SQL などは `code`、テキストで描ける図は `figure` に入れる。
+キタミ式の対応する節は `kitami`（例: `"11-2"`）。章・節の一覧は `src/data/kitami.json`。
 
 ## 出典
 

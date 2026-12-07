@@ -4,13 +4,16 @@ import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { bank } from "@/lib/questions";
 import { recordAnswer, useStats, type StatsData } from "@/lib/stats";
 import { CATEGORIES, CATEGORY_LABEL, type Category, type Question } from "@/lib/types";
+import { chapterOf } from "@/lib/kitami";
 import { CATEGORY_STYLE } from "./CategoryBadge";
+import { ChapterPicker } from "./ChapterPicker";
 import { QuestionView } from "./QuestionView";
 import { StatsPanel } from "./StatsPanel";
 import { ThemeToggle } from "./ThemeToggle";
 
 type CategoryFilter = "all" | Category;
 type Pool = "all" | "unanswered" | "missed";
+type Axis = "category" | "chapter";
 
 type Session = {
   deck: Question[];
@@ -53,9 +56,16 @@ function shuffle<T>(xs: T[]): T[] {
   return a;
 }
 
-function filterQuestions(category: CategoryFilter, pool: Pool, stats: StatsData): Question[] {
+type Filter = { axis: Axis; category: CategoryFilter; chapters: number[]; pool: Pool };
+
+function filterQuestions({ axis, category, chapters, pool }: Filter, stats: StatsData): Question[] {
   return bank.questions.filter((q) => {
-    if (category !== "all" && q.category !== category) return false;
+    if (axis === "category" && category !== "all" && q.category !== category) return false;
+    if (axis === "chapter") {
+      const no = chapterOf(q.kitami);
+      if (no === null) return false;
+      if (chapters.length > 0 && !chapters.includes(no)) return false;
+    }
     const r = stats.records[q.id];
     if (pool === "unanswered") return !r;
     if (pool === "missed") return !!r && !r.lastCorrect;
@@ -67,12 +77,14 @@ export function QuizApp() {
   const stats = useStats();
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [pool, setPool] = useState<Pool>("all");
+  const [axis, setAxis] = useState<Axis>("category");
+  const [chapters, setChapters] = useState<number[]>([]);
   const [session, setSession] = useState<Session | null>(null);
   const [finished, setFinished] = useState<{ correct: number; deck: Question[] } | null>(null);
 
   const candidates = useMemo(
-    () => filterQuestions(category, pool, stats),
-    [category, pool, stats],
+    () => filterQuestions({ axis, category, chapters, pool }, stats),
+    [axis, category, chapters, pool, stats],
   );
 
   const begin = (questions: Question[]) => {
@@ -165,24 +177,56 @@ export function QuizApp() {
               の公開問題を、ゆるっと 1 問ずつ片付けていこうぜ。解いたら解説とカニの与太話つきだ。
             </p>
 
-            <fieldset className="mt-5">
-              <legend className="text-xs font-bold text-muted">分野</legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <FilterChip active={category === "all"} onClick={() => setCategory("all")}>
-                  ぜんぶ
-                </FilterChip>
-                {CATEGORIES.map((c) => (
-                  <FilterChip
-                    key={c}
-                    active={category === c}
-                    onClick={() => setCategory(c)}
-                    activeClass={CATEGORY_STYLE[c].chip}
-                  >
-                    {CATEGORY_LABEL[c]}
-                  </FilterChip>
-                ))}
+            <div
+              role="tablist"
+              aria-label="切り口"
+              className="mt-5 grid grid-cols-2 rounded-full border border-line bg-surface-2 p-1 text-sm font-bold"
+            >
+              {(
+                [
+                  ["category", "分野でえらぶ"],
+                  ["chapter", "キタミ式の章でえらぶ"],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={axis === value}
+                  onClick={() => setAxis(value)}
+                  className={`rounded-full px-3 py-1.5 transition-colors ${
+                    axis === value ? "bg-surface text-ink shadow-sm" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {axis === "chapter" ? (
+              <div className="mt-4">
+                <ChapterPicker selected={chapters} onChange={setChapters} />
               </div>
-            </fieldset>
+            ) : (
+              <fieldset className="mt-4">
+                <legend className="text-xs font-bold text-muted">分野</legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <FilterChip active={category === "all"} onClick={() => setCategory("all")}>
+                    ぜんぶ
+                  </FilterChip>
+                  {CATEGORIES.map((c) => (
+                    <FilterChip
+                      key={c}
+                      active={category === c}
+                      onClick={() => setCategory(c)}
+                      activeClass={CATEGORY_STYLE[c].chip}
+                    >
+                      {CATEGORY_LABEL[c]}
+                    </FilterChip>
+                  ))}
+                </div>
+              </fieldset>
+            )}
 
             <fieldset className="mt-4">
               <legend className="text-xs font-bold text-muted">出題範囲</legend>
@@ -272,7 +316,9 @@ function PlayScreen({
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2">
           <div
             className="h-full rounded-full bg-accent transition-[width] duration-300"
-            style={{ width: `${((session.index + (session.selected !== null ? 1 : 0)) / total) * 100}%` }}
+            style={{
+              width: `${((session.index + (session.selected !== null ? 1 : 0)) / total) * 100}%`,
+            }}
           />
         </div>
         <span className="tabular-nums text-muted">⭕ {session.correct}</span>
@@ -368,7 +414,12 @@ function SourceNote() {
       <ul className="mt-1 space-y-0.5">
         {bank.sources.map((s) => (
           <li key={s.id}>
-            <a href={s.url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
               {s.label}
             </a>{" "}
             {s.copyright}
@@ -376,7 +427,8 @@ function SourceNote() {
         ))}
       </ul>
       <p className="mt-1">
-        問題文・選択肢は IPA 公開問題より個人学習目的で引用（図が必要な問題は除外、表は再構成）。解説とカニの与太話はこのアプリのオリジナル。
+        問題文・選択肢は IPA
+        公開問題より個人学習目的で引用（図が必要な問題は除外、表は再構成）。解説とカニの与太話はこのアプリのオリジナル。
       </p>
     </footer>
   );
