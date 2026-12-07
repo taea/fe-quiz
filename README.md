@@ -1,1 +1,43 @@
-# 基本情報技術者試験クイズアプリ
+# カニと基本情報 🦀
+
+基本情報技術者試験（FE）科目A の公開問題を、カニの与太話つきで 1 問ずつ解くクイズアプリ。
+
+## 動かし方
+
+```bash
+npm install
+npm run dev   # http://localhost:3000
+```
+
+その他: `npm run build` / `npm run lint` / `npx tsc --noEmit`
+
+## できること
+
+- 科目A 4択のランダム出題（キーボード 1〜4 で回答、Enter で次へ）
+- 正誤判定 + 解説 + カニの一言
+- 分野フィルタ（テクノロジ / マネジメント / ストラテジ）
+- 出題範囲フィルタ（ぜんぶ / まだ解いてない / 前回まちがえた）
+- 正答率の記録（localStorage `fe-quiz:stats:v1`）。全体・分野別に表示
+- ダークモード（昼 / おまかせ / 夜。localStorage `fe-quiz:theme`）
+
+## 構成
+
+- Next.js 16 (App Router) + Tailwind CSS v4 + TypeScript
+- 問題データ: `src/data/questions.json`（型は `src/lib/types.ts`）
+- 記録: `src/lib/stats.ts`（`useSyncExternalStore` で localStorage を購読）
+- テーマ: `src/lib/theme.ts`（`<head>` のインラインスクリプトで描画前に `data-theme` を決める）
+
+### 問題の足し方
+
+`src/data/questions.json` の `questions` に 1 件足すだけ。`answer` は 0=ア … 3=エ。
+表は `table`、SQL などは `code`、テキストで描ける図は `figure` に入れる。
+
+## 出典
+
+問題文・選択肢は IPA（独立行政法人情報処理推進機構）が公開している過去問題から、個人学習目的で引用している。
+
+- [令和8年度 基本情報技術者試験 科目A 公開問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html) ©2026 IPA
+- [令和7年度 基本情報技術者試験 科目A 公開問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2025r07.html) ©2025 IPA
+
+各年度 20 問のうち、図がないと解けない問題（R8 問6 論理回路、R7 問14 アローダイアグラム）は除外し、計 38 問を収録。
+表は HTML に再構成している。解説とカニの一言はこのアプリのオリジナル。

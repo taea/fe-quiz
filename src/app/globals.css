@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+/* data-theme="dark" のときに dark: が効く */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* 昼: 砂浜 / 夜: 深海 */
+:root {
+  --bg: #fbf5ec;
+  --surface: #ffffff;
+  --surface-2: #f4ebde;
+  --ink: #2a2420;
+  --muted: #7a6d62;
+  --line: #e8dccb;
+  --accent: #e0492f;
+  --accent-ink: #ffffff;
+  --accent-soft: #fde3dc;
+  --ok: #1f8a5b;
+  --ok-soft: #dcf3e7;
+  --ng: #c23a2b;
+  --ng-soft: #fbe1dc;
+  --tech: #2f6fb3;
+  --tech-soft: #dfeaf7;
+  --mgmt: #b7791f;
+  --mgmt-soft: #f8ecd4;
+  --strat: #2f8a6a;
+  --strat-soft: #daf0e6;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #0e1620;
+  --surface: #16212d;
+  --surface-2: #1d2a38;
+  --ink: #e8eef4;
+  --muted: #93a3b4;
+  --line: #2a3a4b;
+  --accent: #ff7a5c;
+  --accent-ink: #1a0f0b;
+  --accent-soft: #3a2420;
+  --ok: #4fd39a;
+  --ok-soft: #173528;
+  --ng: #ff8a7a;
+  --ng-soft: #3d1f1d;
+  --tech: #7db4f0;
+  --tech-soft: #1b2e45;
+  --mgmt: #f0bf6a;
+  --mgmt-soft: #3a2f1a;
+  --strat: #6fd6ad;
+  --strat-soft: #183a2f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ng: var(--ng);
+  --color-ng-soft: var(--ng-soft);
+  --color-tech: var(--tech);
+  --color-tech-soft: var(--tech-soft);
+  --color-mgmt: var(--mgmt);
+  --color-mgmt-soft: var(--mgmt-soft);
+  --color-strat: var(--strat);
+  --color-strat-soft: var(--strat-soft);
+  --font-sans: var(--font-rounded), "Hiragino Maru Gothic ProN", "Hiragino Sans",
+    "Noto Sans JP", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@keyframes crab-walk {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-6deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(6deg);
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.crab-walk {
+  display: inline-block;
+  animation: crab-walk 1.6s ease-in-out infinite;
+}
+
+.pop-in {
+  animation: pop-in 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crab-walk,
+  .pop-in {
+    animation: none;
+  }
+}
