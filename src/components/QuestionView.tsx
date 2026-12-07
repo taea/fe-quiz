@@ -32,7 +32,7 @@ export function QuestionView({ question: q, selected, onSelect, reaction }: Prop
       <p className="mt-4 whitespace-pre-line text-[17px] leading-relaxed">{q.question}</p>
 
       {q.figure && (
-        <pre className="mt-4 overflow-x-auto rounded-2xl bg-surface-2 p-4 font-mono text-sm leading-snug">
+        <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-2xl bg-surface-2 p-4 font-mono text-sm leading-relaxed">
           {q.figure}
         </pre>
       )}
@@ -144,7 +144,7 @@ export function QuestionView({ question: q, selected, onSelect, reaction }: Prop
 
       <footer className="mt-6 text-[11px] text-muted">
         出典：{sourceLabel(q.source)} 問{q.number}
-        {(q.table || q.figure) && "（表・図を再構成するため一部改変）"}
+        {(q.modified || q.table || q.figure) && "（表・図・選択肢の形式を再構成するため一部改変）"}
       </footer>
     </article>
   );

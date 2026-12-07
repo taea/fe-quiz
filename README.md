@@ -40,6 +40,10 @@ npm run dev   # http://localhost:3000
 
 - [令和8年度 基本情報技術者試験 科目A 公開問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html) ©2026 IPA
 - [令和7年度 基本情報技術者試験 科目A 公開問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2025r07.html) ©2025 IPA
+- [令和元年度 秋期・平成31年度 春期 基本情報技術者試験 午前](https://www.ipa.go.jp/shiken/mondai-kaiotu/2019h31.html) ©2019 IPA
+- [平成30年度 春期・秋期 基本情報技術者試験 午前](https://www.ipa.go.jp/shiken/mondai-kaiotu/2018h30.html) ©2018 IPA
+- [平成29年度 春期・秋期 基本情報技術者試験 午前](https://www.ipa.go.jp/shiken/mondai-kaiotu/2017h29.html) ©2017 IPA
 
-各年度 20 問のうち、図がないと解けない問題（R8 問6 論理回路、R7 問14 アローダイアグラム）は除外し、計 38 問を収録。
-表は HTML に再構成している。解説とカニの一言はこのアプリのオリジナル。
+科目A 公開問題（R8・R7 各 20 問）から 38 問、旧・午前試験（H29〜R1 の 6 回分）から 76 問の計 114 問を収録。
+図がないと解けない問題は除外するか、テキストで描き直している。表は HTML に再構成し、選択肢の形式を変えた問題もある。改変した問題は各問の出典に明記。
+解説とカニの一言はこのアプリのオリジナル。

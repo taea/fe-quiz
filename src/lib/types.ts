@@ -21,6 +21,8 @@ export type Question = {
   code?: string;
   /** テキストで描いた図 */
   figure?: string;
+  /** 図・表・選択肢の形式などを原文から改変したか（table / figure があれば自動で改変扱い） */
+  modified?: boolean;
   /** ア〜エの順 */
   choices: [string, string, string, string];
   /** 正解の index（0=ア … 3=エ） */

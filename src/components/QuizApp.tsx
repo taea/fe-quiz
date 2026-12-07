@@ -174,7 +174,8 @@ export function QuizApp() {
           <section className="rounded-3xl border border-line bg-surface p-5 sm:p-6">
             <p className="text-sm leading-relaxed">
               よう、来たな。<strong>基本情報 科目A</strong>
-              の公開問題を、ゆるっと 1 問ずつ片付けていこうぜ。解いたら解説とカニの与太話つきだ。
+              （旧・午前）の過去問を、ゆるっと 1
+              問ずつ片付けていこうぜ。解いたら解説とカニの与太話つきだ。
             </p>
 
             <div
@@ -428,7 +429,7 @@ function SourceNote() {
       </ul>
       <p className="mt-1">
         問題文・選択肢は IPA
-        公開問題より個人学習目的で引用（図が必要な問題は除外、表は再構成）。解説とカニの与太話はこのアプリのオリジナル。
+        公表の過去問題より個人学習目的で引用（図が必要な問題は除外するかテキストで描き直し、表は再構成。改変した問題は各問に明記）。解説とカニの与太話はこのアプリのオリジナル。
       </p>
     </footer>
   );
